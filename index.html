@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GCC Management Cover Page Generator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; background: #f4f4f9; display: flex; justify-content: center; padding: 20px; margin: 0; }
+        .editor-container { display: flex; gap: 20px; max-width: 1150px; width: 100%; align-items: flex-start; }
+        
+        /* Sidebar Control */
+        .sidebar { width: 320px; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); position: sticky; top: 20px; border-top: 5px solid #1a237e; }
+        .sidebar h3 { margin: 0 0 15px 0; color: #1a237e; font-size: 20px; text-align: center; }
+        label { display: block; margin: 15px 0 5px; font-weight: bold; font-size: 14px; color: #444; }
+        select, button { width: 100%; padding: 12px; border-radius: 6px; border: 1px solid #ccc; margin-bottom: 12px; font-size: 14px; outline: none; }
+        button { background: #1a237e; color: white; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; font-size: 16px; margin-top: 10px; }
+        button:hover { background: #0d47a1; transform: translateY(-2px); }
+
+        /* A4 Page Styling */
+        #a4-page { width: 595px; height: 842px; background: white; padding: 45px; box-sizing: border-box; box-shadow: 0 0 25px rgba(0,0,0,0.2); }
+        .border-box { border: 2px solid #000; height: 100%; padding: 30px; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box; }
+        
+        /* Elements */
+        .logo { width: 95px; margin-bottom: 10px; }
+        .college-name { font-size: 22px; font-weight: bold; margin-bottom: 2px; text-transform: uppercase; }
+        .location { font-size: 18px; font-weight: bold; margin-bottom: 30px; }
+        .assignment-on { font-size: 22px; font-weight: bold; margin-bottom: 10px; }
+        .topic-name { font-size: 19px; font-style: italic; margin-bottom: 50px; width: 90%; border-bottom: 1px dashed #000; min-height: 28px; padding-bottom: 5px; }
+        
+        .info-block { width: 100%; text-align: left; margin-left: 30px; font-size: 17px; line-height: 1.8; color: #000; }
+        .section-title { font-size: 19px; font-weight: bold; text-decoration: underline; margin: 25px 0 10px -15px; display: block; }
+        .field { display: flex; margin-bottom: 4px; }
+        .label { width: 140px; font-weight: bold; }
+        .value { flex: 1; outline: none; min-height: 24px; }
+
+        .footer-dept { margin-top: auto; font-weight: bold; line-height: 1.5; font-size: 16px; }
+
+        /* Editable Hint */
+        [contenteditable="true"]:focus { background: #fffde7; outline: 2px solid #1a237e; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="editor-container">
+    <div class="sidebar">
+        <h3>GCC Editor</h3>
+        
+        <label>1. Select Teacher (English):</label>
+        <select id="teacherSelect" onchange="document.getElementById('tDisplay').innerText = this.value">
+            <option value="">-- Choose Teacher --</option>
+            <option value="Faruk Ahamad Mozumder, Assistant Professor">Faruk Ahamad Mozumder</option>
+            <option value="Mohammad Shohel, Associate Professor">Mohammad Shohel</option>
+            <option value="Nasrin Akter, Lecturer">Nasrin Akter</option>
+            <option value="Abdul Kader, Assistant Professor">Abdul Kader</option>
+        </select>
+
+        <label>2. Select Subject (English):</label>
+        <select id="subjectSelect" onchange="document.getElementById('sDisplay').innerText = this.value">
+            <option value="">-- Choose Subject --</option>
+            <option value="Introduction to Business">Introduction to Business</option>
+            <option value="Principles of Management">Principles of Management</option>
+            <option value="Microeconomics">Microeconomics</option>
+            <option value="Business Communication">Business Communication</option>
+            <option value="Financial Accounting">Financial Accounting</option>
+        </select>
+
+        <button onclick="downloadPDF()">Download as PDF</button>
+        <hr style="border: 0.5px solid #eee; margin: 20px 0;">
+        <p style="font-size: 12px; color: #777; line-height: 1.4;">
+            <b>How to use:</b><br>
+            • Dropdown theke teacher o subject select korun.<br>
+            • Page-er jekono lekha (Name, Roll, Topic) click kore edit korun.<br>
+            • Tarpor Download button-e click korun.
+        </p>
+    </div>
+
+    <div id="a4-page">
+        <div class="border-box">
+            <img src="https://i.ibb.co/9H6Wq0W/logo-placeholder.png" class="logo" alt="GCC Logo">
+            <div class="college-name">Government College of Commerce</div>
+            <div class="location">Chattogram</div>
+
+            <div class="assignment-on">Assignment on</div>
+            <div id="topicTitle" class="topic-name" contenteditable="true">Emerging Technology & Disruptive Innovation</div>
+
+            <div class="info-block">
+                <span class="section-title">Submitted To</span>
+                <div class="field">
+                    <span id="tDisplay" class="value" contenteditable="true">Faruk Ahamad Mozumder, Assistant Professor</span>
+                </div>
+                <div class="value">Department of Management</div>
+                <div class="value">Government College of Commerce, Chottogram</div>
+            </div>
+
+            <div class="info-block">
+                <span class="section-title">Submitted By</span>
+                <div class="field"><span class="label">Name:</span> <span class="value" contenteditable="true">Md Safi Ullah Samin</span></div>
+                <div class="field"><span class="label">Roll:</span> <span class="value" contenteditable="true">000</span></div>
+                <div class="field"><span class="label">Registration No:</span> <span class="value" contenteditable="true">24226000000</span></div>
+                <div class="field"><span class="label">Subject Name:</span> <span id="sDisplay" class="value" contenteditable="true">Introduction to Business</span></div>
+                <div class="field"><span class="label">Submission Date:</span> <span class="value" contenteditable="true">9th April 2026</span></div>
+            </div>
+
+            <div class="footer-dept">
+                Department of Management<br>
+                Government College of Commerce, Chottogram
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function downloadPDF() {
+        const element = document.getElementById('a4-page');
+        const opt = {
+            margin: 0,
+            filename: 'GCC_Assignment_Cover.pdf',
+            image: { type: 'jpeg', quality: 1 },
+            html2canvas: { scale: 3, useCORS: true, letterRendering: true },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        html2pdf().set(opt).from(element).save();
+    }
+</script>
+
+</body>
+</html>
